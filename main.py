@@ -2,8 +2,13 @@ from src.downloader import download_video
 
 print("=== YT Downloader ===")
 
-url = input("Enter YouTube URL: ")
+url = input("Enter YouTube URL: ").strip()
 
-download_video(url)
-
-print("Download Complete!")
+if not url:
+    print("Error: Please enter a URL.")
+else:
+    try:
+        download_video(url)
+        print("Download Complete!")
+    except Exception as e:
+        print("Error:", e)
